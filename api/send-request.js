@@ -1,7 +1,12 @@
 import crypto from 'crypto';
 
-const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const TELEGRAM_CHAT_IDS = process.env.TELEGRAM_CHAT_ID;
+// ==================== CẤU HÌNH CỦA BẠN TẠI ĐÂY ====================
+const MY_TELEGRAM_BOT_TOKEN = "ĐIỀN_TOKEN_BOT_CỦA_BẠN_VÀO_ĐÂY"; 
+const MY_TELEGRAM_CHAT_IDS = "ĐIỀN_ID_GROUP_CỦA_BẠN_VÀO_ĐÂY"; // Nếu nhiều group, cách nhau bằng dấu phẩy. Ví dụ: "-10012345678, -10098765432"
+// ================================================================
+
+const TELEGRAM_BOT_TOKEN = MY_TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN;
+const TELEGRAM_CHAT_IDS = MY_TELEGRAM_CHAT_IDS || process.env.TELEGRAM_CHAT_ID;
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || '';
 
 const MAX_PASSWORD_ATTEMPTS = 5;
@@ -24,7 +29,7 @@ const FIELD_LIMITS = {
 const CHAT_IDS_ARRAY = TELEGRAM_CHAT_IDS ? TELEGRAM_CHAT_IDS.split(',').map(id => id.trim()) : [];
 
 if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_IDS || CHAT_IDS_ARRAY.length === 0) {
-    console.error('CRITICAL: Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel Dashboard');
+    console.error('CRITICAL: Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID');
 }
 
 const sessions = {};
